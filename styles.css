@@ -173,3 +173,58 @@ h1, h2 { font-weight: 800; letter-spacing: 0; text-transform: uppercase; } /* he
 
 /* ===== Phone headline fit ===== */
 @media (max-width: 480px) { .hero h1 { font-size: 2.6rem; } } /* smaller headline on phones so "South Plank Road." fits without hitting the edge */
+
+/* ===== Mike's own look: a shop spec sheet and blueprint ===== */
+.mikes { --blue: #163A6B; --grid: rgba(255, 255, 255, 0.09); --wide: 'Archivo', 'Oswald', sans-serif; } /* blueprint blue, faint grid lines, and an extra-wide heading face */
+.mikes .hero h1, .mikes h2 { font-family: var(--wide); font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; text-transform: none; } /* wide, heavy headlines in sentence case, like a technical manual cover */
+.mikes .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.3rem); max-width: 21ch; } /* headline sized for the wide letters */
+.mikes h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); } /* section headings */
+.mikes .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; } /* plain small label instead of spaced capitals */
+
+/* Quick facts read as one spec strip, not four floating cards */
+.mikes .facts { gap: 0; background: #fff; border-top: 5px solid var(--accent); box-shadow: 0 1px 0 var(--line); } /* one white strip with an orange top edge */
+.mikes .fact { border-radius: 0; box-shadow: none; background: transparent; border-right: 1px solid var(--line); } /* cells split by thin rules */
+.mikes .fact:last-child { border-right: 0; } /* no rule after the last cell */
+
+/* Why Mike's: columns divided by rules, like a printed spec sheet */
+.mikes .card-grid { gap: 0; } /* columns touch */
+.mikes .service-card { background: transparent; border: 0; border-left: 1px solid #B9C2D0; border-radius: 0; padding: 4px 28px 8px; } /* a column with a hairline on its left */
+.mikes .service-card:hover { transform: none; box-shadow: none; } /* no floaty hover lift */
+
+/* Services sit on a blueprint: blue paper with a drafting grid */
+.mikes .prices { background-color: var(--blue); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 32px 32px; } /* 32px drafting grid */
+.mikes .price-list li { border-bottom: 1px solid rgba(255, 255, 255, 0.35); } /* solid drafting line between services */
+.mikes .price-list .name { font-family: var(--wide); font-stretch: 125%; font-weight: 800; font-size: 1.25rem; } /* service names in the wide face */
+.mikes .svc-desc { color: #C9D6EA; } /* light blue description text that reads on the blueprint */
+.mikes .cut-img { border-radius: 2px; outline: 1px solid rgba(255, 255, 255, 0.5); outline-offset: 10px; box-shadow: none; } /* photo framed by a drafting line */
+
+/* Getting it fixed: steps joined by one line, since they happen in order */
+.mikes .steps { gap: 0; } /* steps stack tight along the line */
+.mikes .steps li { background: transparent; border: 0; border-radius: 0; padding: 4px 0 28px 56px; } /* plain text beside the line */
+.mikes .steps li::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: 0; width: 2px; background: var(--blue); } /* the line running down to the next step */
+.mikes .steps li:last-child::after { display: none; } /* the line stops at the last step */
+.mikes .steps li::before { left: 0; top: 0; background: var(--blue); } /* blue number disc on the line */
+
+/* Reviews: quotes with an orange rule, no boxes */
+.mikes .review { background: transparent; border: 0; border-left: 4px solid var(--accent); border-radius: 0; padding: 6px 0 6px 24px; } /* a pull quote */
+.mikes .review blockquote { font-size: 1.25rem; } /* slightly bigger quote text */
+
+/* Square corners everywhere */
+.mikes .btn, .mikes .inside-img, .mikes .hours-table { border-radius: 2px; } /* crisp corners, like a printed sheet */
+.mikes .visit { background-color: var(--blue); } /* the visit band matches the blueprint */
+.mikes .hours-table { background: rgba(0, 0, 0, 0.2); } /* hours card a shade darker than the blue */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .mikes .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; } /* two buttons edge to edge along the bottom */
+  .mikes .action-bar a { padding: 16px 8px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--blue); } /* blue Directions button */
+  .mikes .action-bar .action-main { background: var(--accent); } /* orange Call button */
+  .mikes { padding-bottom: 56px; } /* room so the bar never covers the footer */
+  .mikes .hero .btn-row { display: none; } /* the bottom bar already has both buttons */
+  .mikes .fact { border-right: 0; border-bottom: 1px solid var(--line); } /* stacked cells split by rules underneath */
+  .mikes .service-card { border-left: 0; border-top: 1px solid #B9C2D0; padding: 20px 0; } /* stacked columns split by rules on top */
+}
+.mikes .fact-label { text-transform: none; letter-spacing: 0; font-size: 0.9rem; } /* plain labels in the spec strip */
+.mikes .flag-stripe { height: 6px; background: linear-gradient(90deg, var(--accent) 0 70%, var(--blue) 70% 100%); } /* plain orange-and-blue rule, so it doesn't copy Riff's hazard stripe */
+@media (max-width: 420px) { .mikes .hero h1 { font-size: 2rem; } } /* "South Plank Road" stays on one line and fits small phones */
