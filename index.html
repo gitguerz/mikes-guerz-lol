@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">                                                       <!-- text encoding -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">         <!-- fit phones, zoom stays allowed -->
-  <title>Mike's Automobile Repair | Auto Repair on South Plank Road in Newburgh, NY (concept by Guerz)</title> <!-- tab title and search headline -->
-  <meta name="description" content="Check engine lights, inspections and repairs at 243 S Plank Rd, Newburgh, NY. Call Mike's Automobile Repair: 845-566-1200. Website concept by Guerz."> <!-- search snippet -->
-  <meta name="robots" content="noindex">                                       <!-- a concept: keep it out of search until the owner says yes -->
-  <link rel="canonical" href="https://mikes.guerz.lol/">                       <!-- the one true address of this page -->
-  <meta property="og:type" content="website">                                  <!-- link previews: what this is -->
-  <meta property="og:title" content="Mike's Automobile Repair | South Plank Road, Newburgh, NY"> <!-- link previews: headline -->
-  <meta property="og:description" content="Tap a warning light and find out what it means. Website concept by Guerz."> <!-- link previews: blurb -->
-  <meta property="og:url" content="https://mikes.guerz.lol/">                  <!-- link previews: address -->
-  <meta property="og:locale" content="en_US">                                  <!-- link previews: language -->
-  <meta property="og:image" content="https://mikes.guerz.lol/images/og.jpg">   <!-- link previews: picture -->
-  <meta property="og:image:alt" content="A car dashboard at night with warning lights and a code reader"> <!-- and its description -->
-  <meta name="twitter:card" content="summary_large_image">                     <!-- big picture on X -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">                  <!-- warm up the font server -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>         <!-- and its file server -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Share+Tech+Mono&display=swap"> <!-- a plain grotesk to read, a code reader's screen font -->
-  <link rel="stylesheet" href="styles.css?v=20261225a">                        <!-- all the styles, date-stamped -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mike's Automobile Repair | South Plank Road in Newburgh, NY (concept by Guerz)</title>
+  <meta name="description" content="Check engine diagnostics, NYS inspections, brakes, radiators, and honest repairs at 243 S Plank Rd, Newburgh, NY. Open Saturdays. Call 845-566-1200. Website concept by Guerz.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://mikes.guerz.lol/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mike's Automobile Repair | South Plank Road, Newburgh, NY">
+  <meta property="og:description" content="Tap a dashboard warning light and read what it means in plain English. Website concept by Guerz.">
+  <meta property="og:url" content="https://mikes.guerz.lol/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://mikes.guerz.lol/images/og.jpg">
+  <meta property="og:image:alt" content="A car dashboard at night with warning lights and a code reader">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600;700&amp;family=Inter:wght@400;600;700&amp;family=Saira:wght@700;800&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261226a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,43 +37,94 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:30" }
     ]
   }
-  </script> <!-- facts for Google Search and Maps -->
+  </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>                             <!-- keyboard shortcut past the header -->
-  <aside class="concept" aria-label="About this concept"><p>Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Mike's Automobile Repair's official site.</p></aside> <!-- honest banner, in its own landmark -->
+  <canvas id="splat-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-rail" aria-hidden="true"><div class="scroll-rail__fill"></div></div>
 
-  <header class="top">
-    <a class="brand" href="#main">Mike's <span>Automobile Repair</span></a>    <!-- name -->
-    <nav class="nav" aria-label="Main">                                        <!-- page sections -->
-      <a href="#work">The work</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#visit">Hours and directions</a>
-    </nav>
-    <a class="btn btn-main" href="tel:+18455661200">Call 845-566-1200</a>      <!-- phone -->
-  </header>
+  <div class="page-shell">
+    <a class="skip" href="#main">Skip to content</a>
 
-  <main id="main" tabindex="-1">
-    <!-- HERO: a dashboard at night. Each warning light is a button; the code reader says what it means. -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="say">
-        <h1 id="hero-title">A light came on. Now what?</h1>                    <!-- the question everyone asks -->
-        <p class="lede">Mike's Automobile Repair reads it, tells you straight and fixes it. South Plank Road, Newburgh. <strong id="open"></strong></p> <!-- who and where -->
-        <div class="reader" role="group" aria-labelledby="reader-name">                     <!-- the handheld code reader -->
-          <p class="reader-top"><span id="reader-name">Code reader</span><span id="count">6 lights on</span></p> <!-- its label and the count -->
-          <div class="screen" id="screen" aria-live="polite">                  <!-- what it reads out; screen readers hear it -->
-            <p class="code">Tap a light on the dash.</p>
-            <p>Each one gets read out here in plain English.</p>
-          </div>
+    <aside class="concept" aria-label="About this concept">
+      <p>Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Mike's Automobile Repair's official site.</p>
+    </aside>
+
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="#main">Mike's <span>Automobile Repair</span></a>
+
+        <div class="status-pill" id="status-pill" data-state="closed" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">Checking hours…</span>
         </div>
+
+        <nav class="nav" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#work">Road Stories</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#visit">Hours &amp; Map</a>
+        </nav>
+
+        <button type="button" class="motion-btn" data-motion-toggle aria-pressed="false">Pause motion</button>
+        <a class="btn btn-main" href="tel:+18455661200">Call 845-566-1200</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
       </div>
 
-      <div class="dash">                                                       <!-- the instrument cluster -->
-        <svg class="gauges" viewBox="0 0 560 210" aria-hidden="true">          <!-- two dials, decoration -->
+      <div class="drawer" id="mobile-drawer" hidden>
+        <nav class="drawer-nav" aria-label="Mobile">
+          <a href="#services">Diagnostics &amp; Services</a>
+          <a href="#work">Stuck on a Trip?</a>
+          <a href="#reviews">4.5★ Google Reviews</a>
+          <a href="#visit">Hours &amp; Saturday Shop</a>
+        </nav>
+        <div class="drawer-actions">
+          <a class="btn btn-main" href="tel:+18455661200">Call 845-566-1200</a>
+          <button type="button" class="motion-btn" data-motion-toggle aria-pressed="false">Pause motion</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- HERO: Midnight Cockpit, Handheld OBD-II Code Reader & Quick-Jump -->
+      <section class="hero-wrap" data-scene="hero" aria-labelledby="hero-title">
+        <div class="hero">
+          <div class="say">
+            <p class="hero-eyebrow">243 S Plank Rd · Est. 2012 · Open Saturdays</p>
+            <h1 id="hero-title">A light came on. Now what?</h1>
+            <p class="lede">Mike's Automobile Repair scans it fast, tells you straight, and gets you moving. Ask for Jeremy. <strong id="open"></strong></p>
+
+            <div class="reader" role="group" aria-labelledby="reader-name">
+              <p class="reader-top">
+                <span id="reader-name">OBD-II Code Reader</span>
+                <span class="reader-count" id="count">6 lights on</span>
+              </p>
+              <div class="screen" id="screen" aria-live="polite">
+                <p class="code">Tap a light on the dash.</p>
+                <p>Each one gets read out here in plain English.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="quick-jump" aria-label="Quick navigation">
+              <div class="quick-jump__head">
+                <p class="quick-jump__eyebrow">Warning light on right now?</p>
+                <p class="quick-jump__meta">4.5★ · 66 Google reviews</p>
+              </div>
+              <div class="quick-jump__grid">
+                <a class="jump-btn" href="#services">Services</a>
+                <a class="jump-btn" href="#reviews">Reviews</a>
+                <a class="jump-btn" href="#visit">Sat Hours</a>
+              </div>
+            </div>
+
+            <div class="dash">
+              <svg class="gauges" viewBox="0 0 560 210" aria-hidden="true">          <!-- two dials, decoration -->
           <g transform="translate(140 150)"><path class="arc" d="M-110 0A110 110 0 0 1 110 0"/><path class="ticks" d="M-110 0h18M-78-78l13 13M0-110v18M78-78l-13 13M110 0h-18"/><text class="dial" y="-36">mph ×10</text><g class="needle" id="n1"><path d="M0 0L-96 0"/></g><circle r="9"/></g>
           <g transform="translate(420 150)"><path class="arc" d="M-110 0A110 110 0 0 1 110 0"/><path class="ticks" d="M-110 0h18M-78-78l13 13M0-110v18M78-78l-13 13M110 0h-18"/><text class="dial" y="-36">rpm ×1000</text><g class="needle" id="n2"><path d="M0 0L-96 0"/></g><circle r="9"/></g>
         </svg>
-        <ul class="lights">                                                    <!-- six warning lights -->
+              <ul class="lights">                                                    <!-- six warning lights -->
           <li><button type="button" data-code="engine" class="amber"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M8 10h6V6h12v4h8l4 4h4v10h-4l-4 4H14l-6-6H4V12h4z"/></svg><span>Check engine</span></button></li>
           <li><button type="button" data-code="oil" class="red"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 12h8l4-4h6v4h6l14-6v4l-10 14H10l-6-6zM44 16q2 4 0 6q-2-2 0-6z"/></svg><span>Oil pressure</span></button></li>
           <li><button type="button" data-code="battery" class="red"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 8h40v20H4zM10 4h6v4h-6zM32 4h6v4h-6zM10 18h8M14 14v8M30 18h8"/></svg><span>Battery</span></button></li>
@@ -81,70 +132,176 @@
           <li><button type="button" data-code="tire" class="amber"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M12 6q-6 8 0 18h24q6-10 0-18M10 28h28M24 11v8M24 22v1"/></svg><span>Tire pressure</span></button></li>
           <li><button type="button" data-code="temp" class="red"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M24 4v14M28 8h4M28 12h4M24 18a4 4 0 1 0 .1 0M8 26q4-3 8 0t8 0 8 0 8 0"/></svg><span>Engine temp</span></button></li>
         </ul>
-        <p class="hint" id="hint" role="status">Six lights on. Tap one.</p>  <!-- what to do -->
-        <button type="button" class="btn btn-main" id="auto">Read them all for me</button> <!-- always reaches the finish -->
+              <div class="dash-foot">
+                <p class="hint" id="hint" role="status">Six lights on. Tap any icon to scan it.</p>
+                <button type="button" class="btn btn-main" id="auto">Read them all for me</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="band services" id="services" data-scene="services" aria-labelledby="services-title">
+        <div class="band-inner">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="section-kicker">Shop Capabilities</p>
+              <h2 id="services-title">Straight diagnostics, fair work</h2>
+            </div>
+            <p class="section-lead">Serving Newburgh drivers and interstate travelers on South Plank Road since 2012—open Monday through Saturday.</p>
+          </div>
+
+          <ul class="service-grid" data-stagger-group>
+            <li class="service-card" data-reveal>
+              <span class="service-code">OBD-II · Fast Scans</span>
+              <h3>Check Engine &amp; Diagnostics</h3>
+              <p>Computer fault scanning and plain-English troubleshooting so you know what actually needs fixing before spending a dime.</p>
+            </li>
+            <li class="service-card" data-reveal>
+              <span class="service-code">NYS Licensed</span>
+              <h3>New York State Inspections</h3>
+              <p>Quick, accurate annual safety and emissions inspections—even when you roll in right before closing.</p>
+            </li>
+            <li class="service-card" data-reveal>
+              <span class="service-code">Stopping &amp; Steering</span>
+              <h3>Brakes, Rotors &amp; Suspension</h3>
+              <p>Pads, rotors, calipers, brake lines, and front-end checks with transparent pricing and zero pressure.</p>
+            </li>
+            <li class="service-card" data-reveal>
+              <span class="service-code">Cooling Systems</span>
+              <h3>Radiators &amp; Overheating</h3>
+              <p>Radiator replacements, hoses, thermostats, and cooling flushes turned around fast when a storm or leak sidelines you.</p>
+            </li>
+            <li class="service-card" data-reveal>
+              <span class="service-code">Electrical &amp; Tires</span>
+              <h3>Battery, Alternator &amp; Tires</h3>
+              <p>Charging system load tests, alternator replacements, belts, and tire pressure or leak checks.</p>
+            </li>
+            <li class="service-card" data-reveal>
+              <span class="service-code">Photo Updates</span>
+              <h3>Out-of-Town &amp; Emergency Repairs</h3>
+              <p>Stuck near I-84 or I-87? Jeremy keeps travelers updated with repair photos and gets you back on the highway.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- THE WORK: Verbatim Customer Stories -->
+      <section class="band work" id="work" data-scene="work" aria-labelledby="work-title">
+        <div class="band-inner">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="section-kicker">Real Google Reviews</p>
+              <h2 id="work-title">Stuck on a trip? People end up here.</h2>
+            </div>
+            <p class="section-lead">From a 20-minute vacation scan to a van headed back to Iowa, here is what drivers say about Mike's.</p>
+          </div>
+
+          <ul class="jobs" data-stagger-group>
+            <li data-reveal>
+              <strong>Check engine light on vacation</strong>
+              <q>They scanned the code and helped us deal with the problem in less than 20 minutes.</q>
+              <cite>Olivier Cléroux · June 2024</cite>
+            </li>
+            <li data-reveal>
+              <strong>A van that had to get home to Iowa</strong>
+              <q>…they even sent me photos to show the process of fixing the van and everything.</q>
+              <cite>Juan Vargas · January 2025</cite>
+            </li>
+            <li data-reveal>
+              <strong>A radiator after a snowstorm crash</strong>
+              <q>A single working day later it was ready for pickup.</q>
+              <cite>John Brennan · January 2026</cite>
+            </li>
+            <li data-reveal>
+              <strong>Inspection right before close</strong>
+              <q>…I was in and out within 5 mins…</q>
+              <cite>Billie Marcello · September 2026</cite>
+            </li>
+          </ul>
+
+          <div class="ask-bar" data-reveal>
+            <p>Need a scan, an inspection, or a second opinion? <strong>Ask for Jeremy</strong> on South Plank Road.</p>
+            <a class="btn btn-main" href="tel:+18455661200">Call 845-566-1200</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- REVIEWS -->
+      <section class="band word" id="reviews" data-scene="reviews" aria-labelledby="word-title">
+        <div class="band-inner word-grid">
+          <blockquote data-reveal>
+            <p class="section-kicker">Word on South Plank Rd</p>
+            <h2 id="word-title" class="sr-only">Reviews</h2>
+            <p>“Jeremy was great to deal with—straight to the point, helpful, and the prices were very fair.”</p>
+            <footer>Joshua Sanchez · Google review · August 2026</footer>
+          </blockquote>
+
+          <div class="stars" data-reveal>
+            <p class="score"><strong>4.5</strong> <span>out of 5 from 66 Google reviews<br>Snapshot December 25, 2026</span></p>
+            <table>
+              <caption class="sr-only">Google reviews by star rating</caption>
+              <thead class="sr-only"><tr><th scope="col">Rating</th><th scope="col">Bar</th><th scope="col">Reviews</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">5 stars</th><td><svg viewBox="0 0 55 6" preserveAspectRatio="none" aria-hidden="true"><rect width="55" height="6"/></svg></td><td>55</td></tr>
+                <tr><th scope="row">4 stars</th><td><svg viewBox="0 0 55 6" preserveAspectRatio="none" aria-hidden="true"><rect width="2" height="6"/></svg></td><td>2</td></tr>
+                <tr><th scope="row">3 stars</th><td><svg viewBox="0 0 55 6" preserveAspectRatio="none" aria-hidden="true"><rect width="4" height="6"/></svg></td><td>4</td></tr>
+                <tr><th scope="row">2 stars</th><td><svg viewBox="0 0 55 6" preserveAspectRatio="none" aria-hidden="true"><rect width="0" height="6"/></svg></td><td>0</td></tr>
+                <tr><th scope="row">1 star</th><td><svg viewBox="0 0 55 6" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="6"/></svg></td><td>5</td></tr>
+              </tbody>
+            </table>
+            <p class="review-link"><a href="https://www.google.com/maps?cid=17363380552897629870">Read all 66 reviews on Google</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISIT -->
+      <section class="band visit" id="visit" data-scene="visit" aria-labelledby="visit-title">
+        <div class="band-inner visit-grid">
+          <div data-reveal>
+            <p class="section-kicker">Hours &amp; Location</p>
+            <h2 id="visit-title">243 South Plank Road</h2>
+            <p>Newburgh, NY 12550. Open Monday through Friday and Saturdays until 3:30 PM.</p>
+
+            <table class="hours">
+              <caption class="sr-only">Opening hours</caption>
+              <thead class="sr-only"><tr><th scope="col">Days</th><th scope="col">Hours</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Monday to Friday</th><td>9:00 AM – 5:30 PM</td></tr>
+                <tr class="highlight"><th scope="row">Saturday</th><td>9:00 AM – 3:30 PM</td></tr>
+                <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+              </tbody>
+            </table>
+
+            <p class="contact-meta">
+              Phone: <a href="tel:+18455661200">845-566-1200</a> · Email: <a href="mailto:mikesauto24352@gmail.com">mikesauto24352@gmail.com</a><br>
+              Instagram: @_mikesautorepair_
+            </p>
+
+            <p class="go">
+              <a class="btn btn-main" href="tel:+18455661200">Call 845-566-1200</a>
+              <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=243+S+Plank+Rd+Newburgh+NY+12550">Get directions</a>
+            </p>
+          </div>
+
+          <div class="map-frame" data-reveal>
+            <iframe title="Map to Mike's Automobile Repair, 243 S Plank Rd" src="https://www.google.com/maps?q=Mike%27s+Automobile+Repair+243+S+Plank+Rd+Newburgh+NY+12550&amp;output=embed" loading="lazy"></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-inner">
+        <p>Design and code by <a href="https://guerz.lol/">Guerz</a>. Hours and reviews from Google, December 25, 2026. Warning-light notes are general; your owner's manual has the exact meaning for your car.</p>
+        <p><a href="#main">Back to top</a></p>
       </div>
-    </section>
+    </footer>
+  </div>
 
-    <!-- THE WORK: from customer reviews -->
-    <section class="work" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Stuck on a trip? People end up here.</h2>
-      <ul class="jobs">
-        <li><strong>Check engine light on vacation</strong> <q>They scanned the code and helped us deal with the problem in less than 20 minutes.</q> <cite>Olivier Cléroux, June 2024</cite></li>
-        <li><strong>A van that had to get home to Iowa</strong> <q>…they even sent me photos to show the process of fixing the van and everything.</q> <cite>Juan Vargas, January 2025</cite></li>
-        <li><strong>A radiator after a snowstorm crash</strong> <q>A single working day later it was ready for pickup.</q> <cite>John Brennan, January 2026</cite></li>
-        <li><strong>Inspection right before close</strong> <q>…I was in and out within 5 mins…</q> <cite>Billie Marcello, September 2026</cite></li>
-      </ul>
-      <p class="ask">Ask for Jeremy: <a href="tel:+18455661200">845-566-1200</a>.</p>
-    </section>
-
-    <!-- REVIEWS -->
-    <section class="word" id="reviews" aria-labelledby="word-title">
-      <h2 id="word-title" class="sr-only">Reviews</h2>
-      <blockquote>
-        <p>“Jeremy was great to deal with—straight to the point, helpful, and the prices were very fair.”</p>
-        <footer>Joshua Sanchez, Google review, August 2026</footer>
-      </blockquote>
-      <div class="stars">
-        <p class="score"><strong>4.5</strong> out of 5 from 66 Google reviews, December 25, 2026</p>
-        <table>
-          <caption class="sr-only">Google reviews by star rating</caption>
-          <thead class="sr-only"><tr><th scope="col">Rating</th><th scope="col">Bar</th><th scope="col">Reviews</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">5 stars</th><td><svg viewBox="0 0 55 6" preserveAspectRatio="none" aria-hidden="true"><rect width="55" height="6"/></svg></td><td>55</td></tr>
-            <tr><th scope="row">4 stars</th><td><svg viewBox="0 0 55 6" preserveAspectRatio="none" aria-hidden="true"><rect width="2" height="6"/></svg></td><td>2</td></tr>
-            <tr><th scope="row">3 stars</th><td><svg viewBox="0 0 55 6" preserveAspectRatio="none" aria-hidden="true"><rect width="4" height="6"/></svg></td><td>4</td></tr>
-            <tr><th scope="row">2 stars</th><td><svg viewBox="0 0 55 6" preserveAspectRatio="none" aria-hidden="true"><rect width="0" height="6"/></svg></td><td>0</td></tr>
-            <tr><th scope="row">1 star</th><td><svg viewBox="0 0 55 6" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="6"/></svg></td><td>5</td></tr>
-          </tbody>
-        </table>
-        <p><a href="https://www.google.com/maps?cid=17363380552897629870">Read them all on Google</a></p>
-      </div>
-    </section>
-
-    <!-- VISIT -->
-    <section class="visit" id="visit" aria-labelledby="visit-title">
-      <div>
-        <h2 id="visit-title">243 South Plank Road</h2>
-        <p>Newburgh, NY 12550. Open Saturdays too.</p>
-        <table class="hours">
-          <caption class="sr-only">Opening hours</caption>
-          <thead class="sr-only"><tr><th scope="col">Days</th><th scope="col">Hours</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Monday to Friday</th><td>9 AM to 5:30 PM</td></tr>
-            <tr><th scope="row">Saturday</th><td>9 AM to 3:30 PM</td></tr>
-            <tr><th scope="row">Sunday</th><td>Closed</td></tr>
-          </tbody>
-        </table>
-        <p class="go"><a class="btn btn-main" href="tel:+18455661200">Call 845-566-1200</a> <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=243+S+Plank+Rd+Newburgh+NY+12550">Get directions</a></p>
-      </div>
-      <iframe title="Map to Mike's Automobile Repair, 243 S Plank Rd" src="https://www.google.com/maps?q=Mike%27s+Automobile+Repair+243+S+Plank+Rd+Newburgh+NY+12550&amp;output=embed" loading="lazy"></iframe> <!-- map -->
-    </section>
-  </main>
-
-  <footer class="foot">
-    <p>Design and code by <a href="https://guerz.lol/">Guerz</a>. Hours and reviews from Google, December 25, 2026. Warning-light notes are general; your owner's manual has the exact meaning for your car.</p>
-  </footer>
-  <script src="js/dash.js?v=20261225a" defer></script>                         <!-- the dashboard -->
+  <script src="js/scroll-choreography.js?v=20261226a" defer></script>
+  <script src="js/dash.js?v=20261226a" defer></script>
+  <script type="module" src="js/splat-dash.js?v=20261226a"></script>
 </body>
 </html>
